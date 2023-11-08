@@ -1,4 +1,4 @@
-# Formal Developer Coding Standard for Istio Repo:
+# Formal Developer Coding Standard for Istio Repo
 
 ## Writing Codes
 
@@ -10,7 +10,7 @@
 - Elaborate on the reasons why the change is necessary and the specific goals it aims to achieve.
 - Outline the thorough verification process undertaken to ensure that the change aligns with its intended purpose and meets the highest quality standards.
 
-## Tests
+## Testing
 ### Unit Tests:
 - In adherence to best practices, all code changes must be accompanied by comprehensive unit tests.
 - The unit tests should be meticulously designed to cover all aspects of the code's functionality and to rigorously validate its correctness.
