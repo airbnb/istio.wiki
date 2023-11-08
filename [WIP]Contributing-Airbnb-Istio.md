@@ -1,6 +1,19 @@
 # Formal Developer Coding Standard for Istio Repo
 
 ## Writing Codes
+### Code Review
+We will review code internally using Gerrit before creating PRs against the public repository. After internal review, Gerrit will push changes to a feature branch into the GHE repo. We use these feature branches to create PRs against the public repository.
+
+The following steps describe the process.
+
+#### Branches for third-party repositories
+The following branches will be in gerrit under public/<repo-name>:
+
+* master: we do not commit to master except through upstream PRs. Repo admins will periodically synchronize upstream master with gerrit master.
+
+* air-feature-<something>: we create all features on feature branches. We consider the head of a feature branch to be production-ready. Each commit on a feature branch should first be reviewed in Gerrit. Gerrit will push the reviewed commit to a Github. PRs against open source repositories use these feature branches.
+
+* air-release-\<version\>-airbnb\<minor version\>: we create a release branch for each scheduled Istio release. Contributors should cherry-pick the commit on the feature branch into this branch in order to get released.
 
 ### Approval Process:
 - All code changes must undergo a rigorous review process and receive approval from two AirMesh team members. A +2 vote is required for merging the changes into the Istio repository.
