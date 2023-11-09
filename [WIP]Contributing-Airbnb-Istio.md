@@ -19,7 +19,7 @@ Don't commit anything to `master` branch. Repo admins will periodically synchron
 For development purpose, we will use the feature branch:
 - The branch should be named as `air-<your ldap name>-<something>`, e.g. air-edie-inline-headers.
 - Each commit in the feature branch should be reviewed in gerrit before pushing PRs against the Istio upstream repository.
-- Each commit in the feature branch should be cherry-picked into the latest release branch after review.
+- Each commit in the feature branch should be cherry-picked into the unreleased release branch after review.
 - Don't back-port commit into a release branch that has been released.
 
 To create and develop on the feature branch, you may follow these steps:
@@ -28,7 +28,7 @@ To create and develop on the feature branch, you may follow these steps:
 3. run `git push origin air-<your ldap name>-<something>` to push the branch to github.
 4. run `git push -o skip-validation gerrit HEAD:refs/heads/air-<your ldap name>-<something>` to push the branch to gerrit.
 5. Write your codes and run `git review mail -b air-<your ldap name>-<something>` to get review in gerrit.
-6. When the CL in gerrit is merged, it will automatically get merged into the same branch in github. In case it doesn't, there might be some issues in the gerrit box, please check the logs in the gerrot box and fix it.
+6. When the CL in gerrit is merged, it will automatically get merged into the same branch in github. In case it doesn't, there might be some issues in the gerrit box, please check the logs in the gerrit box and fix it.
 
 #### Release Branch
 For release purpose, we will use the release branch:
@@ -43,7 +43,7 @@ To create and develop on the release branch, you may follow these steps:
 4. run `git push -o skip-validation gerrit HEAD:refs/heads/air-release-<istio version>-airbnb<minor version>` to push the branch to gerrit.
 5. run `git cherry-pick <commit>` to cherry-pick the commit into the release branch if any.
 5. run `git review mail -b air-air-release-<istio version>-airbnb<minor version>` to get review in gerrit.
-6. When the CL in gerrit is merged, it will automatically get merged into the same branch in github. In case it doesn't, there might be some issues in the gerrit box, please check the logs in the gerrot box and fix it.
+6. When the CL in gerrit is merged, it will automatically get merged into the same branch in github. In case it doesn't, there might be some issues in the gerrit box, please check the logs in the gerrit box and fix it.
 
 ## Testing
 ### Unit Tests
