@@ -57,15 +57,29 @@ To ensure comprehensive test coverage, it is essential to establish an end-to-en
   - A repeatable manual test within the test mesh, please provide a runbook/gist for it.
 
 ## Change Description
-- When submitting a code change, it is imperative to provide a concise and clear description that articulates the purpose, significance, and intended outcomes of the change.
+When submitting a code change, it is imperative to provide a concise and clear description that articulates the purpose, significance, and intended outcomes of the change.
 - Elaborate on the reasons why the change is necessary and the specific goals it aims to achieve.
 - Outline the thorough verification process undertaken to ensure that the change aligns with its intended purpose and meets the quality standards.
+- Explicitly specify the functional areas impacted by the change, such as dataplane, control plane, security, observability, or network.
 
+Here is a CL description template:
+```
+[CL title]istio: some change
+
+[What does this change do]...
+
+[Why is the change]...
+
+[What areas are impacted by this change]...(control plane, data plane...)
+
+[How to test]...
+
+[Rollout strategy]...(link to the design doc)
+```
 ## Change Rollout Strategy
 To ensure the change is rolled out safely, it's essential to provide a rollout strategy.
   - Provide detailed instructions on how to enable the change.
   - Clearly define the specific conditions or scenarios in which the change will come into effect.
-  - Explicitly specify the functional areas impacted by the change, such as dataplane, control plane, security, observability, or network.
   - Explain the methodology for verifying the expected behavior and performance of the rollout.
   - Outline the necessary steps for rolling back the change if it does not perform as intended.
   - As a recommended practice, introduce a feature flag for your change whenever feasible to be able to disable the change without a rollback.
