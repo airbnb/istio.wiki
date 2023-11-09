@@ -7,14 +7,14 @@ Here are the steps involved to write codes in this forked Istio repository:
 ### Set yourself up for development
 We use Gerrit to internally review the commits made in this repository before creating PRs against the public repository.
 
-* Set up Gerrit (see [Preparation](https://git.musta.ch/airbnb/airmesh/blob/production/CODE-REVIEW.md#preparation))
-* Clone this repository `git clone git@github.com:airbnb/istio.git`, make sure this is the origin repository.
-* Set upstream repository by `git remote add upstream git@github.com:istio/istio.git`
+* Set up Gerrit (see [Preparation](https://git.musta.ch/airbnb/airmesh/blob/production/CODE-REVIEW.md#preparation)).
+* Clone this repository `git clone git@github.com:airbnb/istio.git`, make sure this is the origin repository by running `git remote -v`.
+* Set upstream repository by `git remote add upstream git@github.com:istio/istio.git`.
 * Run `git fetch --all` to fetch all commits from both the origin and the upstream.
 
 ### Setup Branches
 Don't commit anything to `master` branch, instead, use feature branches (as described below). 
-Repo admins will periodically synchronize upstream master with Github and Gerrit master.
+[Repo admins](https://gerrit.musta.ch/admin/groups/5,members) will periodically synchronize upstream master with Github and Gerrit master.
 
 #### Feature Branch
 For development purpose, we will use the feature branch:
