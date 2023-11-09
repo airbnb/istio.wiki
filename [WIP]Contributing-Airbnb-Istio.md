@@ -17,11 +17,18 @@ Don't commit anything to `master` branch. Repo admins will periodically synchron
 
 #### Feature Branch
 For development purpose, we will use the feature branch:
-1. The branch should be named as `air-<your ldap name>-<something>`, e.g. air-edie-inline-headers.
-2. Each commit in the feature branch should be reviewed in gerrit before pushing PRs against the Istio upstream repository.
-3. Each commit in the feature branch should be cherry-picked into the latest release branch after review.
-4. Don't back-port commit into a release branch that has been released.
+- The branch should be named as `air-<your ldap name>-<something>`, e.g. air-edie-inline-headers.
+- Each commit in the feature branch should be reviewed in gerrit before pushing PRs against the Istio upstream repository.
+- Each commit in the feature branch should be cherry-picked into the latest release branch after review.
+- Don't back-port commit into a release branch that has been released.
 
+To create and develop on the feature branch, you may follow these steps:
+1. run `git checkout master` or `git checkout <release branch>` to rebase on a clean branch.
+2. run `git checkout -b air-<your ldap name>-<something>` to create your feature branch.
+3. run `git push origin air-<your ldap name>-<something>` to push the branch to github.
+4. run `git push -o skip-validation gerrit HEAD:refs/heads/air-<your ldap name>-<something>` to push the branch to gerrit.
+5. Write your codes and run `git review mail -b air-<your ldap name>-<something>` to get review in gerrit.
+6. When the CL in gerrit is merged, it will automatically get merged into the same branch in github. In case it doesn't, there might be some issues in the gerrit box, please check the logs in the gerrot box and fix it.
 
 #### Release Branch
 For release purpose, we will use the release branch:
@@ -29,35 +36,40 @@ For release purpose, we will use the release branch:
 2. The release owner will create a release branch for each scheduled Istio release.
 3. Developers should cherry-pick their reviewed commits on the feature branch into this branch in order to get them released in Airbnb.
 
-
-### Approval Process:
-- All code changes must undergo a rigorous review process and receive approval from at least two Service Mesh team members. 
-- A +2 vote is required for merging the changes.
-
-### Change Description:
-- When submitting a code change, it is imperative to provide a concise and clear description that articulates the purpose, significance, and intended outcomes of the change.
-- Elaborate on the reasons why the change is necessary and the specific goals it aims to achieve.
-- Outline the thorough verification process undertaken to ensure that the change aligns with its intended purpose and meets the quality standards.
+To create and develop on the release branch, you may follow these steps:
+1. run `git checkout <Istio version>` to rebase on the Istio version to be released on.
+2. run `git checkout -b air-release-<istio version>-airbnb<minor version>` to create your feature branch.
+3. run `git push origin air-release-<istio version>-airbnb<minor version>` to push the branch to github.
+4. run `git push -o skip-validation gerrit HEAD:refs/heads/air-release-<istio version>-airbnb<minor version>` to push the branch to gerrit.
+5. run `git cherry-pick <commit>` to cherry-pick the commit into the release branch if any.
+5. run `git review mail -b air-air-release-<istio version>-airbnb<minor version>` to get review in gerrit.
+6. When the CL in gerrit is merged, it will automatically get merged into the same branch in github. In case it doesn't, there might be some issues in the gerrit box, please check the logs in the gerrot box and fix it.
 
 ## Testing
-### Unit Tests:
+### Unit Tests
 - In adherence to best practices, all code changes must be accompanied by comprehensive unit tests.
 - The unit tests should be meticulously designed to cover all aspects of the code's functionality and to rigorously validate its correctness.
 
-### End-to-End (e2e) Test Setup:
+### End-to-End (e2e) Test
 To ensure comprehensive test coverage, it is essential to establish an end-to-end (e2e) test environment. You may choose one of the following options for conducting e2e testing:
   - [meshctl](https://git.musta.ch/airbnb/airmesh/tree/production/airmesh/meshctl)(standalone cluster)
   - [mesh-e2e](https://git.musta.ch/airbnb/airmesh/tree/production/airmesh/mesh-e2e)
   - A repeatable manual test within the test mesh, please provide a runbook/gist for it.
 
-## Rollout Strategy
+## Change Description
+- When submitting a code change, it is imperative to provide a concise and clear description that articulates the purpose, significance, and intended outcomes of the change.
+- Elaborate on the reasons why the change is necessary and the specific goals it aims to achieve.
+- Outline the thorough verification process undertaken to ensure that the change aligns with its intended purpose and meets the quality standards.
 
+## Change Rollout Strategy
+To ensure the change is rolled out safely, it's essential to provide a rollout strategy.
   - Provide detailed instructions on how to enable the change.
   - Clearly define the specific conditions or scenarios in which the change will come into effect.
   - Explicitly specify the functional areas impacted by the change, such as dataplane, control plane, security, observability, or network.
   - Explain the methodology for verifying the expected behavior and performance of the rollout.
   - Outline the necessary steps for rolling back the change if it does not perform as intended.
+  - As a recommended practice, introduce a feature flag for your change whenever feasible to be able to disable the change without a rollback.
 
-## Best Practice
-- As a recommended practice, integrate a feature flag whenever feasible to facilitate the easy disabling or rollback of the new feature, if needed.
-
+## Change Approval
+- All code changes must undergo a rigorous review process and receive approval from at least two Service Mesh team members. 
+- A +2 vote is required for merging the changes.
