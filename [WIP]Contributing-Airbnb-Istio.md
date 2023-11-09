@@ -51,7 +51,7 @@ To create and develop on the release branch, you may follow these steps:
 - The unit tests should be meticulously designed to cover all aspects of the code's functionality and to rigorously validate its correctness.
 
 ### End-to-End (e2e) Test
-To ensure comprehensive test coverage, it is essential to establish an end-to-end (e2e) test environment. You may choose one of the following options for conducting e2e testing:
+To ensure comprehensive test coverage, it is essential to establish an end-to-end (e2e) test environment that accounts for the unique scale and shape of Airbnb. You may choose one of the following options for conducting e2e testing:
   - [meshctl](https://git.musta.ch/airbnb/airmesh/tree/production/airmesh/meshctl)(standalone cluster)
   - [mesh-e2e](https://git.musta.ch/airbnb/airmesh/tree/production/airmesh/mesh-e2e)
   - A repeatable manual test within the test mesh, please provide a runbook/gist for it.
