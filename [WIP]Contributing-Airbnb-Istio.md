@@ -22,6 +22,8 @@ For development purpose, we will use the feature branch:
 - Each commit in the feature branch should be reviewed in Gerrit before pushing PRs against the Istio upstream repository.
 - Each commit in the feature branch should be cherry-picked into the unreleased release branch after review.
 - Don't back-port commit into a release branch that has been released.
+- [TODO] if merge into upstream:
+- [TODO] if not get merged into upstream:
 
 To create and develop on the feature branch, you may follow these steps:
 1. run `git checkout master` or `git checkout <release branch>` to rebase on a clean branch.
